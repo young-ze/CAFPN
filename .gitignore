@@ -1,0 +1,10 @@
+# IDE
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Training outputs (太大了，不需要版本管理)
+YOLOv8/runs/
