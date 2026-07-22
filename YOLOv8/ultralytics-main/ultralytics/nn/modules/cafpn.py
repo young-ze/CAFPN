@@ -119,8 +119,8 @@ class CSAG(nn.Module):
         super(CSAG, self).__init__()
         self.maxpool = nn.AdaptiveMaxPool2d((1, 1))
         self.avgpool = nn.AdaptiveAvgPool2d((1, 1))
-        self.fc1 = nn.Conv2d(self.dim, self.dim, 1)
-        self.fc2 = nn.Conv2d(self.dim, self.dim, 1)
+        self.fc1 = nn.Conv2d(dim, dim, 1)
+        self.fc2 = nn.Conv2d(dim, dim, 1)
         self.dim = dim
         self.head_num = head_num
         self.head_dim = dim // head_num
@@ -317,7 +317,7 @@ class CAFPN(nn.Module):
         # ------------------------------- #
         # get Ci
         # ------------------------------- #
-        C2, C3, C4, C5 = x
+        C2, C3, C4, C5 = x[:4]
         # C5 = self.convc5(C4)
 
         # ------------------------------- #
@@ -363,7 +363,7 @@ class CAFPN(nn.Module):
         # get Ri and CA fusion
         # ------------------------------- #
         outs = []
-        CA = self.CSAG(I)
+        CA = self.CAG(I)
         R5 = F.adaptive_max_pool2d(I, output_size=C5.shape[-2:])
         R5 = (R5 + F.adaptive_max_pool2d(I, output_size=C5.shape[-2:])) * CA
         residual_R4 = F.adaptive_max_pool2d(I, output_size=C4.shape[-2:])

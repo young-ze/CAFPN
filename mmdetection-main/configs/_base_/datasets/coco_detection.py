@@ -1,6 +1,6 @@
 # dataset settings
 dataset_type = 'CocoDataset'
-data_root = '/media/zxt/文档/PycharmProject/coco2017/'
+data_root = 'F:/yz/CAFPN2/CA-FPN/CA-FPN/datasets/coco2017/'
 
 # Example to use different file client
 # Method 1: simply set the data root and let the file I/O module
@@ -42,7 +42,7 @@ train_dataloader = dict(
     batch_sampler=dict(type='AspectRatioBatchSampler'),
     dataset=dict(
         type=dataset_type,
-        data_root=data_root,
+data_root = 'F:/yz/CAFPN2/CA-FPN/CA-FPN/datasets/coco2017/'
         ann_file='annotations/instances_train2017.json',
         data_prefix=dict(img='train2017/'),
         filter_cfg=dict(filter_empty_gt=True, min_size=32),
@@ -56,7 +56,7 @@ val_dataloader = dict(
     sampler=dict(type='DefaultSampler', shuffle=False),
     dataset=dict(
         type=dataset_type,
-        data_root=data_root,
+data_root = 'F:/yz/CAFPN2/CA-FPN/CA-FPN/datasets/coco2017/'
         ann_file='annotations_trainval2014/annotations/instances_val2014.json',
         data_prefix=dict(img='val2014/'),
         test_mode=True,

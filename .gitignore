@@ -8,3 +8,16 @@ __pycache__/
 
 # Training outputs (太大了，不需要版本管理)
 YOLOv8/runs/
+# Datasets
+datasets/
+
+# Training outputs
+runs/
+YOLOv8/ultralytics-main/runs/
+
+# Pretrained weights
+*.pt
+
+# Temp scripts
+fix_*.py
+test_*.py

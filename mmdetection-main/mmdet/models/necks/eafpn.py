@@ -15,7 +15,7 @@ def xavier_init(m, gain=1, bias=0, distribution='normal'):
         nn.init.xavier_uniform_(m.weight, gain=gain)
     else:
         nn.init.xavier_normal_(m.weight, gain=gain)
-    if hasattr(m, 'bias'):
+    if hasattr(m, 'bias') and m.bias is not None:
         nn.init.constant_(m.bias, bias)
 class DCE(nn.Module):
     def __init__(self, in_channels):
@@ -93,8 +93,8 @@ class CSAG(nn.Module):
         super(CSAG, self).__init__()
         self.maxpool = nn.AdaptiveMaxPool2d((1, 1))
         self.avgpool = nn.AdaptiveAvgPool2d((1, 1))
-        self.fc1 = nn.Conv2d(self.dim, self.dim, 1)
-        self.fc2 = nn.Conv2d(self.dim, self.dim, 1)
+        self.fc1 = nn.Conv2d(dim, dim, 1)
+        self.fc2 = nn.Conv2d(dim, dim, 1)
         self.dim = dim
         self.head_num = head_num
         self.head_dim = dim // head_num
@@ -273,7 +273,7 @@ class CAFPN(nn.Module):
         # ------------------------------- #
         # 定义CSAG模块
         # ------------------------------- #
-        self.CAG = CSAG(in_channels=in_channels // 8)
+        self.CAG = CSAG(dim=in_channels // 8)
 
         # ------------------------------- #
         # 定义1x1卷积
@@ -350,15 +350,15 @@ class CAFPN(nn.Module):
         # ------------------------------- #
         outs = []
         CA = self.CAG(I)
-        SA = self.sa(SCE_out)
+        
         R5 = F.adaptive_max_pool2d(I, output_size=C5.shape[-2:])
-        R5 = (R5 + F.adaptive_max_pool2d(SA, output_size=C5.shape[-2:])) * CA
+        R5 = (R5 + F.adaptive_max_pool2d(I, output_size=C5.shape[-2:])) * CA
         residual_R4 = F.adaptive_max_pool2d(I, output_size=C4.shape[-2:])
-        R4 = (residual_R4 + F.adaptive_max_pool2d(SA, output_size=C4.shape[-2:])) * CA
+        R4 = (residual_R4 + F.adaptive_max_pool2d(I, output_size=C4.shape[-2:])) * CA
         residual_R3 = F.interpolate(I, size=C3.shape[-2:], mode="nearest")
-        R3 = (residual_R3 + F.interpolate(SA, size=C3.shape[-2:], mode="nearest")) * CA
+        R3 = (residual_R3 + F.interpolate(I, size=C3.shape[-2:], mode="nearest")) * CA
         residual_R2 = F.interpolate(I, size=C2.shape[-2:], mode="nearest")
-        R2 = (residual_R2 + F.interpolate(SA, size=C2.shape[-2:], mode="nearest")) * CA
+        R2 = (residual_R2 + F.interpolate(I, size=C2.shape[-2:], mode="nearest")) * CA
 
 
         for i in [R2, R3, R4, R5]:

@@ -24,7 +24,8 @@ backbone:
   - [-1, 1, Conv, [512, 3, 2]] # 7-P5/32
   - [-1, 1, C2f, [512, True]]
   - [-1, 1, SPPF, [512, 5]] # 9
+  - [-1, 1, Conv, [512, 3, 2]] # 10-P6/64
 
 # YOLO11n head
 head:
-  - [[2, 4, 6, 9], 1, Detect, [nc]] # Detect(P3, P4, P5)
+  - [[2, 4, 6, 9, 10], 1, Detect, [nc]] # Detect(P3, P4, P5)
